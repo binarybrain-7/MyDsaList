@@ -1,30 +1,66 @@
 class Solution {
+    // Updates the matrix after zeroing affected rows and columns.
     public void setZeroes(int[][] matrix) {
-    int m =matrix.length;
-    int n = matrix[0].length;
-    int copy[][] = new int[m][n];
-for(int i=0;i<m;i++){
-    for(int j=0;j<n;j++){
-copy[i][j]=matrix[i][j];
-    }
-}
-for(int i=0;i<m;i++){
-    for(int j=0;j<n;j++){
-        if(copy[i][j]==0){
-            for(int col=0;col<n;col++){
-                matrix[i][col]=0;
+        int rows = matrix.length;
+ 
+        // An empty matrix has no row or column to update.
+        if (rows == 0) {
+            return;
+        }
+ 
+        int cols = matrix[0].length;
+        boolean firstRowZero = false;
+        boolean firstColZero = false;
+ 
+        // Check whether the first row must be cleared later.
+        for (int col = 0; col < cols; col++) {
+            // A zero in the first row must be remembered before markers change it.
+            if (matrix[0][col] == 0) {
+                firstRowZero = true;
             }
-            for(int row=0;row<m;row++){
-                matrix[row][j]=0;
+        }
+ 
+        // Check whether the first column must be cleared later.
+        for (int row = 0; row < rows; row++) {
+            // A zero in the first column must be remembered before markers change it.
+            if (matrix[row][0] == 0) {
+                firstColZero = true;
+            }
+        }
+ 
+        // Store row and column markers inside the first row and first column.
+        for (int row = 1; row < rows; row++) {
+            for (int col = 1; col < cols; col++) {
+                // An inner zero marks its whole row and column.
+                if (matrix[row][col] == 0) {
+                    matrix[row][0] = 0;
+                    matrix[0][col] = 0;
+                }
+            }
+        }
+ 
+        // Apply markers to the inner part of the matrix.
+        for (int row = 1; row < rows; row++) {
+            for (int col = 1; col < cols; col++) {
+                // A zero row marker or column marker clears this cell.
+                if (matrix[row][0] == 0 || matrix[0][col] == 0) {
+                    matrix[row][col] = 0;
+                }
+            }
+        }
+ 
+        // The saved first-row status decides whether the first row is cleared.
+        if (firstRowZero) {
+            for (int col = 0; col < cols; col++) {
+                matrix[0][col] = 0;
+            }
+        }
+ 
+        // The saved first-column status decides whether the first column is cleared.
+        if (firstColZero) {
+            for (int row = 0; row < rows; row++) {
+                matrix[row][0] = 0;
             }
         }
     }
 }
-
-    }
-}
-
-
-
-        
-    
