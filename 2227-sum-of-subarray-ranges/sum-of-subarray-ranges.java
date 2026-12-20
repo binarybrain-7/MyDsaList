@@ -9,7 +9,7 @@ class Solution {
             for (int j = i; j < n; j++) {
                 if (nums[j] < minVal) minVal = nums[j];
                 if (nums[j] > maxVal) maxVal = nums[j];
-                ans +=  maxVal - minVal;
+                ans += (long) maxVal - minVal;
             }
         }
         return ans;
