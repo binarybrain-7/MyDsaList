@@ -1,28 +1,25 @@
 class Solution {
     public int pivotIndex(int[] nums) {
-        int left =0;
-        int pivot=0;
-        int n = nums.length;
-        int preSum=0;
-        for(int i=1;i<n;i++){
-            preSum+=nums[i];
-        }
-        for(int i=1;i<n;i++){
-if(left==preSum){
-    return pivot;
-}else if(preSum>left){
-   left+=nums[pivot];
-    pivot++;
-   preSum= preSum-nums[pivot];
-}else{
-    left+=nums[pivot];
-    pivot++;
-   preSum= preSum-nums[pivot];
+       int leftSum=0;
+       int rightSum=0;
+       int low=0;
+       int high=1;
+       int  n=nums.length;
+       for(int i=1;i<n;i++){
+        rightSum+=nums[i];
+       }
+      while(high<n){
+if(leftSum==rightSum){
+    return low;
 }
-        }
-        if(pivot==n-1 && left != preSum){
-            return -1;
-        }
-        return pivot;
+leftSum+=nums[low];
+low++;
+rightSum-=nums[high];
+high++;
+      }
+      if(leftSum==0){
+        return n-1;
+      }
+      return -1;
     }
 }
